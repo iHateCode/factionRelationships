@@ -2,9 +2,9 @@
     "id": "factionrelationships",
     "name": "Faction Relationships",
     "author": "boop",
-    "version": "1.6.2",
+    "version": "1.6.3",
     "description": "Shows a list of factions and their relationship with the player on the main navigation screen.",
-    "gameVersion": "0.98.5a-RC9",
+    "gameVersion": "0.98.5a-RC10",
     "jars": ["jars/FactionRelationships.jar"],
     "modPlugin": "com.factionrelationships.FactionRelationshipsPlugin",
     "dependencies": [

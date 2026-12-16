@@ -5,7 +5,7 @@
 **Faction Relationships** – A Starsector mod that shows a list of factions and their relationship with the player on the main navigation screen.
 
 - **Mod ID**: `factionrelationships`
-- **Game Version**: `0.98.5a-RC9`
+- **Game Version**: `0.98.5a-RC10`
 - **Mod Plugin**: `com.factionrelationships.FactionRelationshipsPlugin`
 - **Dependencies**: LazyLib and LunaLib (required at runtime and for compilation).
 
@@ -31,25 +31,28 @@ To avoid editing `compile.ps1` and to keep your local paths out of the repo:
 FactionRelationships/
 ├── mod_info.json
 ├── FactionRelationships.version   # Version Checker metadata (optional; copied into dist)
-├── config/
-│   └── faction_relationships_config.json   # deprecated; settings via LunaLib (see data/config)
 ├── data/
 │   └── config/
-│       └── LunaSettings.csv   # LunaLib settings (max factions, text size, overlay keybind)
+│       ├── LunaSettings.csv   # LunaLib settings (overlay, filters, change display, periodic checks)
+│       └── version/
+│           └── version_files.csv   # tells Version Checker which .version file to read
 ├── src/
 │   └── com/factionrelationships/
 │       ├── FactionRelationshipsPlugin.java
 │       ├── FactionRelationshipsUIRenderer.java
 │       ├── FactionRelationshipsCampaignInputListener.java
 │       ├── FactionRelationshipsKeybindScript.java   # stub for save compatibility
+│       ├── FactionRelationshipsTimerScript.java     # periodic relationship checks
 │       ├── FactionRelationshipChangeListener.java
 │       ├── RelationshipChangeStore.java
 │       └── SystemFactionRelationshipsIntel.java
+├── compile.ps1                 # build script (writes to dist/ at the repo root)
 ├── compile.local.example.ps1   # copy to compile.local.ps1 (gitignored) to set $GameDir
+├── extract-mod-log.ps1         # pulls this mod's lines and errors out of starsector.log
 └── COMPILATION.md
 ```
 
-Output: written to **`dist/`** at the repo root (gitignored). The build produces `dist/FactionRelationships-<version>/` (folder) and `dist/FactionRelationships-<version>.zip`, where `<version>` comes from `mod_info.json`. Each package contains `classes/`, `jars/FactionRelationships.jar`, `config/`, and `data/`. In-game settings and keybind are configured via **Mod Settings** (F2 in campaign) under this mod's section.
+Output: written to **`dist/`** at the repo root (gitignored). The build produces `dist/FactionRelationships-<version>/` (folder) and `dist/FactionRelationships-<version>.zip`, where `<version>` comes from `mod_info.json`. Each package contains `mod_info.json`, `FactionRelationships.version`, `data/`, and `jars/FactionRelationships.jar`. Compiled classes go to `dist/build/classes/` and are not shipped. In-game settings and keybind are configured via **Mod Settings** (F2 in campaign) under this mod's section.
 
 ## Compile
 
@@ -61,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File FactionRelationships\compile.ps1
 
 ## Package and Install
 
-1. The build script copies `mod_info.json` and config into the versioned package folder under `dist/` (e.g. `dist/FactionRelationships-1.0.0/`).
+1. The build script copies `mod_info.json`, `FactionRelationships.version` and `data/` into the versioned package folder under `dist/` (e.g. `dist/FactionRelationships-1.0.0/`).
 2. Copy that folder into your game `mods` folder, then rename to `FactionRelationships` for the game to load it, or use the zip:
 
    ```
@@ -75,16 +78,16 @@ powershell -ExecutionPolicy Bypass -File FactionRelationships\compile.ps1
    mods\FactionRelationships\
    ├── mod_info.json
    ├── FactionRelationships.version
-   ├── config\
-   │   └── faction_relationships_config.json
    ├── data\
    │   └── config\
-   │       └── LunaSettings.csv
+   │       ├── LunaSettings.csv
+   │       └── version\
+   │           └── version_files.csv
    └── jars\
        └── FactionRelationships.jar
    ```
 
-   Configure max factions, text size, overlay keybind (toggle or hold), hostile-only filter, show-only-factions-in-current-system (and hyperspace fallback), relationship-change display, auto-show overlay on change, and optional auto-hide overlay after N seconds in **Mod Settings** (F2 in campaign).
+   Configure max factions, text size, overlay keybind (toggle or hold), hostile-only filter, show-only-factions-in-current-system (and hyperspace fallback), relationship-change display, auto-show overlay on change, optional auto-hide overlay after N seconds, and periodic relationship checks (every N real seconds or once per in-game day) in **Mod Settings** (F2 in campaign).
 
 ## Quick Reference
 

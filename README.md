@@ -4,7 +4,7 @@ A [Starsector](https://fractalsoftworks.com/) mod that shows a list of factions 
 
 ![Faction relationships in game](assets/screenshot.png)
 
-- **Game version**: 0.98.5a-RC9  
+- **Game version**: 0.98.5a-RC10  
 - **Mod ID**: `factionrelationships`
 - **Dependencies**: [LazyLib](https://fractalsoftworks.com/forum/index.php?topic=12771.0) and [LunaLib](https://github.com/Lukas22041/LunaLib) (required; enable them in the launcher).
 
@@ -20,18 +20,19 @@ Your `mods` folder should contain something like:
 ```
 mods/FactionRelationships/
 ├── mod_info.json
-├── config/
-│   └── faction_relationships_config.json   # deprecated; settings via Mod Settings
+├── FactionRelationships.version
 ├── data/
 │   └── config/
-│       └── LunaSettings.csv
+│       ├── LunaSettings.csv
+│       └── version/
+│           └── version_files.csv
 └── jars/
     └── FactionRelationships.jar
 ```
 
 ## Configuration
 
-Configure the mod in-game via **Mod Settings** (press **F2** in campaign): max factions shown, text size, overlay keybind (toggle or hold-to-view), and optional “show only hostile factions” filter, optional "show only factions in current system" (and in hyperspace: show full list or none), relationship-change display in overlay (duration configurable, default 30 seconds), optional auto-show overlay when a relationship changes, and optional auto-hide overlay after a set number of seconds (when > 0, applies whenever the overlay is shown: hotkey, location change, or relationship change). No need to edit JSON files.
+Configure the mod in-game via **Mod Settings** (press **F2** in campaign): max factions shown, text size, overlay keybind (toggle or hold-to-view), and optional “show only hostile factions” filter, optional "show only factions in current system" (and in hyperspace: show full list or none), relationship-change display in overlay (duration configurable, default 30 seconds), optional auto-show overlay when a relationship changes, optional auto-hide overlay after a set number of seconds (when > 0, applies whenever the overlay is shown: hotkey, location change, or relationship change), and periodic relationship checks (on by default; every 5 real seconds by default, adjustable from 1 to 60, or once per in-game day instead). No need to edit JSON files.
 
 ## Version Checker release checklist
 
